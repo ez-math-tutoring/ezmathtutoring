@@ -162,7 +162,7 @@
 </style>
 </head>
 <body>
-<nav><strong>Ez Math Tutoring</strong><a href="index.html">Home</a><a href="courses.html">Courses</a>
+<nav><strong>Ez Math Tutoring</strong><a href="index.html">Home</a><a href="courses (1).html">Courses</a>
   <details>
     <summary class="btn" style="margin:0">Skins ▾</summary>
     <div class="menu">
@@ -180,7 +180,7 @@
   <p><a href="courses (1).html">← All courses</a></p>
   <h1 id="ctitle">COURSE 1 NAME</h1>
   <div class="embed">
-    <iframe id="frame" src="course-embed.html" title="Course content" allowfullscreen></iframe>
+    <iframe id="frame" title="Course content" allowfullscreen></iframe>
   </div>
   <div class="actions">
     <button type="button" class="btn" id="full">⛶ Fullscreen</button>
@@ -273,8 +273,10 @@
 <script>
 {
  // ---- edit the 6 courses here ----
+ // embed = the page shown in the big box. Use a file next to this one (like 'stickman.html')
+ // or a full https:// address. Leave embed out to show the placeholder page.
  const COURSES = {
-   1: { title: 'Stickman Kombat 2D', desc: 'Stickman Kombat 2D is a fast-paced 2D fighting game where stickman warriors clash in arenas with no warm-ups and no learning curve. ID: 1.' },
+   1: { title: 'Stickman Kombat 2D', desc: 'Stickman Kombat 2D is a fast-paced 2D fighting game where stickman warriors clash in arenas with no warm-ups and no learning curve. ID: 1.', embed: 'stickman.html' },
    2: { title: 'COURSE 2 NAME', desc: 'Placeholder description for course 2. Say what students will learn, who the course is for, and what they should bring.' },
    3: { title: 'COURSE 3 NAME', desc: 'Placeholder description for course 3. Say what students will learn, who the course is for, and what they should bring.' },
    4: { title: 'COURSE 4 NAME', desc: 'Placeholder description for course 4. Say what students will learn, who the course is for, and what they should bring.' },
@@ -288,6 +290,7 @@
  document.title = course.title + ' | Ez Math Tutoring';
 
  const frame = document.getElementById('frame');
+ frame.src = course.embed || 'course-embed.html';
  document.getElementById('full').onclick = () => frame.requestFullscreen ? frame.requestFullscreen() : window.open(frame.src);
 
  // use the skin picked on the courses page
