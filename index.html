@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ez Math Tutoring | Grades 6–12</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7faff;--grid:#dbe6f7;--card:#fff;--ink:#14213d;--blue:#2350d8;--on:#fff;--mark:#ffd84d}
+  @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101828;--grid:#1d2a44;--card:#17223a;--ink:#e8eefc;--blue:#8fadff;--on:#101828;--mark:#ffd84d}}
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Lexend,system-ui,sans-serif;color:var(--ink);line-height:1.6;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+  nav,section,footer{max-width:1040px;margin:auto;padding:20px}
+  nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  nav strong{margin-right:auto;font-size:1.3rem;font-weight:800}
+  a{color:var(--blue)}
+  nav a{text-decoration:none}
+  section{padding-top:48px}
+  .hero,.list{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;font-weight:800;margin-bottom:16px}
+  h2{font-size:1.8rem;margin-bottom:20px}
+  .btn{display:inline-block;margin-top:20px;padding:12px 22px;background:var(--blue);color:var(--on);border-radius:8px;text-decoration:none;font-weight:600}
+  .box{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:20px}
+  .list{align-items:stretch}
+  svg{width:100%;max-height:300px}
+  label{display:flex;gap:10px;align-items:center}
+  input{flex:1;accent-color:var(--blue)}
+  output{display:block;text-align:center;font-size:1.4rem;font-weight:600}
+  footer{text-align:center;padding-top:48px}
+  body{font-size:1.15rem}
+  .btn{position:relative;overflow:hidden;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:var(--mark);opacity:.6;transform:skewX(-20deg);transition:left .5s}
+  .btn:hover,.btn:focus-visible{transform:translateY(-4px) scale(1.05);box-shadow:0 10px 0 var(--ink)}
+  .btn:hover::after,.btn:focus-visible::after{left:130%}
+  .btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+  a:focus-visible{outline:4px solid var(--mark);outline-offset:4px}
+  @media (prefers-reduced-motion:reduce){.btn,.btn::after{transition:none}}
+  #courses .box{display:flex;flex-direction:column;align-items:flex-start}
+  #courses .btn{margin-top:auto}
+  #courses p{margin-bottom:20px}
+  .btn{cursor:pointer}
+</style>
+</head>
+<body>
+<nav>
+  <strong>Ez Math Tutoring</strong>
+  <a href="#courses">Courses</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Math that finally clicks.</h1>
+    <p>One-on-one and small group tutoring for grades 6–12, from ratios to calculus.</p>
+    <a class="btn" href="#contact">Book a free session</a>
+  </div>
+  <div class="box">
+    <output id="eq">y = 1x + 0</output>
+    <svg viewBox="-10 -10 20 20" role="img" aria-label="Graph of a line">
+      <path id="g" stroke="var(--grid)" stroke-width=".08" fill="none"/>
+      <path d="M-10 0H10M0-10V10" stroke="var(--ink)" stroke-width=".12"/>
+      <line id="ln" x1="-10" x2="10" stroke="var(--blue)" stroke-width=".35"/>
+      <circle id="pt" cx="0" r=".5" fill="var(--mark)" stroke="var(--ink)" stroke-width=".1"/>
+    </svg>
+    <label>Slope <input id="m" type="range" min="-4" max="4" step="0.5" value="1"></label>
+    <label>Intercept <input id="b" type="range" min="-8" max="8" value="0"></label>
+  </div>
+</section>
+
+<section id="courses">
+  <h2>Courses</h2>
+  <div class="list">
+    <div class="box"><h3>Grades 6–8</h3><p>Fractions, ratios, integers, equations and Pre-Algebra.</p><a class="btn" role="button" tabindex="0">View grades 6-8</a></div>
+    <div class="box"><h3>Grades 9–10</h3><p>Algebra 1, Geometry and proof writing.</p><a class="btn" role="button" tabindex="0">View grades 9-10</a></div>
+    <div class="box"><h3>Grades 11–12</h3><p>Algebra 2, Precalculus, Calculus, Statistics and SAT/ACT prep.</p><a class="btn" role="button" tabindex="0">View grades 11-12</a></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Pricing</h2>
+  <div class="list">
+    <div class="box"><h3>Small group</h3><p>$25 per hour, up to 4 students.</p></div>
+    <div class="box"><h3>One-on-one</h3><p>$45 per hour, with a plan built around your student.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Book a free session</h2>
+  <p>Email <a href="mailto:verityyams@gmail.com">verityyams@gmail.com</a> with the student’s grade, current class and good times to meet.</p>
+</section>
+
+<footer>© 2026 Ez Math Tutoring</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  let d = "";
+  for (let i = -10; i <= 10; i++) d += `M-10 ${i}H10M${i} -10V10`;
+  $("g").setAttribute("d", d);
+  function draw() {
+    const m = +$("m").value, b = +$("b").value;
+    $("ln").setAttribute("y1", 10 * m - b);   // SVG y-axis points down
+    $("ln").setAttribute("y2", -10 * m - b);
+    $("pt").setAttribute("cy", -b);
+    $("eq").textContent = `y = ${m}x ${b < 0 ? "−" : "+"} ${Math.abs(b)}`;
+  }
+  $("m").oninput = $("b").oninput = draw;
+  draw();
+</script>
+</body>
+</html>
