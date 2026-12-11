@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses | Ez Math Tutoring</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7faff;--grid:#dbe6f7;--card:#fff;--ink:#14213d;--blue:#2350d8;--on:#fff;--mark:#ffd84d}
+  @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101828;--grid:#1d2a44;--card:#17223a;--ink:#e8eefc;--blue:#8fadff;--on:#101828;--mark:#ffd84d}}
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Lexend,system-ui,sans-serif;color:var(--ink);line-height:1.6;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+  nav,section,footer{max-width:1040px;margin:auto;padding:20px}
+  nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  nav strong{margin-right:auto;font-size:1.3rem;font-weight:800}
+  a{color:var(--blue)}
+  nav a{text-decoration:none}
+  section{padding-top:48px}
+  .hero,.list{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;font-weight:800;margin-bottom:16px}
+  h2{font-size:1.8rem;margin-bottom:20px}
+  .btn{display:inline-block;margin-top:20px;padding:12px 22px;background:var(--blue);color:var(--on);border-radius:8px;text-decoration:none;font-weight:600}
+  .box{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:20px}
+  .list{align-items:stretch}
+  svg{width:100%;max-height:300px}
+  label{display:flex;gap:10px;align-items:center}
+  input{flex:1;accent-color:var(--blue)}
+  output{display:block;text-align:center;font-size:1.4rem;font-weight:600}
+  footer{text-align:center;padding-top:48px}
+  body{font-size:1.15rem}
+  .btn{position:relative;overflow:hidden;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:var(--mark);opacity:.6;transform:skewX(-20deg);transition:left .5s}
+  .btn:hover,.btn:focus-visible{transform:translateY(-4px) scale(1.05);box-shadow:0 10px 0 var(--ink)}
+  .btn:hover::after,.btn:focus-visible::after{left:130%}
+  .btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+  a:focus-visible{outline:4px solid var(--mark);outline-offset:4px}
+  @media (prefers-reduced-motion:reduce){.btn,.btn::after{transition:none}}
+  #courses .box{display:flex;flex-direction:column;align-items:flex-start}
+  #courses .btn{margin-top:auto}
+  #courses p{margin-bottom:20px}
+  .btn{cursor:pointer}
+</style>
+<style>
+ .tile{background:#ffe600;color:#000;border:6px dashed #000;border-radius:12px;padding:24px;text-align:center;font-weight:800;font-size:1.6rem}
+ .tile div{font-size:4rem}
+ .tile .btn{background:#000;color:#fff;border-color:#000}
+</style>
+<style>
+ .course{position:relative;height:220px;display:grid;place-items:center;background:#ffe600;color:#000;border:6px dashed #000;border-radius:12px;font-size:4rem;cursor:pointer}
+ .course span{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;background:#000;color:#fff;font-size:2rem;font-weight:800;opacity:0;transition:opacity .25s}
+ .course:hover span,.course:focus span{opacity:1}
+</style>
+<style>
+ .course{overflow:hidden}
+ .course span{place-items:start center;padding-top:24px;background:linear-gradient(#000 0%,rgba(0,0,0,.9) 40%,transparent 80%);transform:translateX(-100%);transition:transform .45s ease,opacity .45s ease}
+ .course:nth-child(even) span{transform:translateX(100%)}
+ .course:hover span,.course:focus span{transform:translateX(0)}
+ @media (prefers-reduced-motion:reduce){.course span{transition:none}}
+</style>
+<style>
+ .course::before{content:"";position:absolute;inset:0;background:linear-gradient(#000 0%,rgba(0,0,0,.9) 40%,transparent 80%);transform:translateY(-100%);transition:transform .45s ease}
+ .course:hover::before,.course:focus::before{transform:translateY(0)}
+ .course span{background:none}
+ @media (prefers-reduced-motion:reduce){.course::before{transition:none}}
+</style>
+<style>
+ details{position:relative}
+ summary{list-style:none}
+ .menu{position:absolute;right:0;top:calc(100% + 12px);z-index:5;display:grid;gap:8px;background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:12px;min-width:180px}
+ .menu button{font:800 1.2rem Lexend,system-ui,sans-serif;padding:10px;border:3px solid #000;border-radius:8px;cursor:pointer;color:#000}
+</style>
+<style>
+ .course{background:var(--tile,#ffe600);border-color:var(--deep,#000)}
+ .course::before{background:linear-gradient(var(--deep,#000) 0%,var(--deep,#000) 30%,transparent 80%)}
+</style>
+<style>
+ body.aero{min-height:100vh;background:
+  radial-gradient(circle at 12% 30%,#fff 0 6px,#ffffff55 30px,#ffffffaa 44px,transparent 46px),
+  radial-gradient(circle at 88% 18%,#fff 0 9px,#ffffff55 55px,#ffffffaa 72px,transparent 74px),
+  radial-gradient(circle at 78% 65%,#fff 0 4px,#ffffff55 20px,#ffffffaa 30px,transparent 32px),
+  radial-gradient(120% 45% at 15% 105%,#5fbf2a 0 60%,transparent 61%),
+  radial-gradient(120% 40% at 90% 108%,#9be15d 0 60%,transparent 61%),
+  linear-gradient(#1e90e8,#8fd8ff 55%,#eafcff) fixed}
+ .aero .course,.aero .btn,.aero .menu,.aero .menu button{border:2px solid #fff;box-shadow:0 8px 20px #00457a55,inset 0 2px 4px #fff;border-radius:24px}
+ .aero .course{background:linear-gradient(#ffffffee,#ffffff77 48%,#8fe3ff88 52%,#d6ffe0cc)}
+ .aero .btn{background:linear-gradient(#8fd8ff,#2a9be8 48%,#0668b8 52%,#1583d6);color:#fff;text-shadow:0 1px 2px #003b66}
+</style>
+<style>
+ body.glitch{background:repeating-linear-gradient(0deg,#0000 0 3px,#39ff1412 3px 4px),#050805}
+ .glitch h1{text-shadow:3px 0 #ff0040,-3px 0 #00e5ff}
+ .glitch nav strong{color:#ff2a4d;text-shadow:0 0 8px #ff004088}
+ .glitch footer{border-top:2px solid #ff0040;margin-top:40px;color:#ff6b84}
+ .glitch .menu{border-color:#ff0040}
+ .glitch .course{color:#39ff14;border-color:#ff1a40;box-shadow:0 0 18px #ff004044}
+ .glitch .course::before{background:linear-gradient(#b3001e 0%,#b3001e 30%,transparent 80%)}
+ .glitch .course span{color:#fff;text-shadow:0 0 8px #000}
+ .glitch a:focus-visible,.glitch summary:focus-visible{outline-color:#ff0040}
+ /* not solid: see-through dark glass with a green outline and a red offset shadow */
+ .glitch .btn{background:rgba(57,255,20,.07);color:#39ff14;border:2px solid #39ff14;border-radius:8px;text-shadow:0 0 6px #39ff14;box-shadow:0 0 14px #39ff1455,4px 4px 0 #ff0040;backdrop-filter:blur(4px)}
+ .glitch .btn::after{background:#ff0040;opacity:.35}
+ .glitch .btn:hover,.glitch .btn:focus-visible{background:rgba(57,255,20,.15);box-shadow:0 0 22px #39ff1488,7px 7px 0 #ff0040}
+ .glitch .btn:active{box-shadow:0 0 10px #39ff1466,1px 1px 0 #ff0040}
+</style>
+<style>
+ /* 1x1x1x1 mascot (only shows on the 1x1x1x1 skin) */
+ #one{position:fixed;left:14px;bottom:0;z-index:20;display:none;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+ .glitch #one{display:block}
+ #one.nopic{display:none!important}
+ #onepic{display:block;height:min(240px,32vh);width:auto;transform-origin:50% 100%;animation:onebob 1.4s ease-in-out infinite;filter:drop-shadow(0 0 8px #39ff1488)}
+ #one.jump #onepic{animation:onehop .5s cubic-bezier(.3,.7,.4,1)}
+ @keyframes onebob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+ @keyframes onehop{0%{transform:translateY(0) scale(1.06,.9)}35%{transform:translateY(-80px) scale(.95,1.08)}70%{transform:translateY(0) scale(1.06,.92)}100%{transform:translateY(0)}}
+ #say{position:absolute;bottom:calc(100% + 10px);left:50%;width:max-content;max-width:min(260px,70vw);background:rgba(255,255,255,.93);color:#000;font:600 15px/1.3 Arial,sans-serif;text-align:left;padding:8px 12px;border:1px solid #777;border-radius:12px;box-shadow:0 2px 6px #0006}
+ #say:empty{display:none}
+ #say::after{content:"";position:absolute;top:100%;left:24px;border:8px solid transparent;border-top-color:rgba(255,255,255,.93)}
+ #one:focus-visible{outline:3px solid #ff0040;outline-offset:2px}
+ @media (prefers-reduced-motion:reduce){#onepic,#one.jump #onepic{animation:none}}
+</style>
+<style>
+ nav button.btn{font:inherit;padding:10px 14px;margin:0}
+ nav label:focus-within{outline:4px solid var(--mark)}
+ /* account button in the corner */
+ #me{width:52px;height:52px;padding:0;border:3px solid var(--ink);border-radius:50%;overflow:hidden;cursor:pointer;background:var(--tile,#dfe6f5)}
+ [hidden]{display:none!important}
+ #me img{display:block;width:100%;height:100%;object-fit:cover}
+ #me:focus-visible{outline:4px solid var(--mark);outline-offset:3px}
+ /* login + profile panels */
+ dialog{margin:auto;width:min(92vw,400px);padding:24px;border:3px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:left}
+ dialog::backdrop{background:#000a}
+ dialog h2{font-size:1.5rem;margin-bottom:12px}
+ dialog form{display:grid;gap:12px}
+ dialog label{display:grid;gap:4px;font-size:1rem}
+ dialog input,dialog textarea{width:100%;font:inherit;padding:10px 12px;border:3px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink)}
+ dialog textarea{resize:vertical}
+ dialog .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+ dialog .btn{margin-top:0;padding:10px 16px;font:inherit;font-weight:600}
+ dialog .btn.quiet{background:transparent;color:var(--ink)}
+ #msg{min-height:1.4em;font-size:.95rem;color:#c0262d}
+ #bigpfp{display:block;width:120px;height:120px;margin:0 auto 12px;border-radius:50%;object-fit:cover;border:4px solid var(--ink);background:var(--tile,#dfe6f5)}
+ #pname{text-align:center}
+ #pbio{margin-bottom:14px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+ #bioform{margin-bottom:14px}
+ #icons{margin:6px 0 16px}
+ .iconpick{width:56px;height:56px;padding:0;border:3px solid transparent;border-radius:50%;background:var(--tile,#dfe6f5);cursor:pointer}
+ .iconpick img{display:block;width:100%;height:100%;border-radius:50%}
+ .iconpick[aria-pressed="true"]{border-color:var(--ink)}
+ #loginart{display:none;height:110px;width:auto;margin:0 auto 8px}
+ .glitch #loginart{display:block}
+ .glitch dialog{border-color:#ff0040;box-shadow:0 0 30px #ff004055}
+ .glitch #me{border-color:#39ff14;box-shadow:0 0 12px #39ff1466}
+ .glitch #msg{color:#ff6b84}
+ .glitch .iconpick[aria-pressed="true"]{border-color:#ff0040}
+ a.course{text-decoration:none}
+</style>
+</head>
+<body>
+<nav><strong>Ez Math Tutoring</strong><a href="index.html">Home</a>
+  <button type="button" class="btn" id="open-login">Log in</button>
+  <button type="button" id="me" hidden aria-label="Open your profile"><img id="pfp" alt=""></button>
+  <details>
+    <summary class="btn" style="margin:0">Skins ▾</summary>
+    <div class="menu">
+      <button type="button" style="background:#fff">Original</button>
+      <button type="button" data-bg="#fff6bf" data-deep="#5c4300" data-main="#9a6200" data-tile="#ffd83d" style="background:#ffd83d">Sunny</button>
+      <button type="button" data-bg="#d4f1ff" data-deep="#06406b" data-main="#0b6fbf" data-tile="#6fd3ff" style="background:#6fd3ff">Ocean</button>
+      <button type="button" data-bg="#dcffe8" data-deep="#0b5230" data-main="#147a45" data-tile="#74eaa6" style="background:#74eaa6">Mint</button>
+      <button type="button" data-bg="#ffe0f1" data-deep="#7a0f4e" data-main="#c0267a" data-tile="#ff9ed4" style="background:#ff9ed4">Bubblegum</button>
+      <button type="button" data-glitch data-bg="#050805" data-card="#0b140b" data-on="#000" data-deep="#39ff14" data-main="#39ff14" data-tile="#123312" style="background:#050805;color:#39ff14;border-color:#39ff14">1x1x1x1</button>
+      <button type="button" data-aero data-bg="#8fd8ff" data-deep="#063f6b" data-main="#0668b8" data-tile="#8fe3ff" style="background:linear-gradient(#fff,#8fe3ff 50%,#9be15d)">Frutiger Aero</button>
+    </div>
+  </details>
+</nav>
+<section>
+  <h1>Courses</h1>
+  <div class="list">
+    <a class="course" href="course.html?c=1">📘<span>COURSE 1 NAME</span></a>
+    <a class="course" href="course.html?c=2">📘<span>COURSE 2 NAME</span></a>
+    <a class="course" href="course.html?c=3">📘<span>COURSE 3 NAME</span></a>
+    <a class="course" href="course.html?c=4">📘<span>COURSE 4 NAME</span></a>
+    <a class="course" href="course.html?c=5">📘<span>COURSE 5 NAME</span></a>
+    <a class="course" href="course.html?c=6">📘<span>COURSE 6 NAME</span></a>
+  </div>
+</section>
+<section style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center">
+  <a class="btn" href="course.html?c=1">Course 1</a>
+  <a class="btn" href="course.html?c=2">Course 2</a>
+  <a class="btn" href="course.html?c=3">Course 3</a>
+  <a class="btn" href="course.html?c=4">Course 4</a>
+</section>
+<footer>© 2026 Ez Math Tutoring</footer>
+
+<dialog id="loginbox" aria-labelledby="loginhead">
+  <img id="loginart" src="1x-3.png" alt="" onerror="this.remove()">
+  <h2 id="loginhead">Log in</h2>
+  <form id="loginform">
+    <label>Nickname <input id="nick" autocomplete="username" maxlength="20" required></label>
+    <label>Password <input id="pass" type="password" autocomplete="current-password" minlength="4" required></label>
+    <div id="msg" role="alert"></div>
+    <div class="row">
+      <button type="submit" class="btn" value="login">Log in</button>
+      <button type="submit" class="btn quiet" value="signup" formnovalidate>Sign up</button>
+      <button type="button" class="btn quiet" id="loginclose">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="profile" aria-labelledby="pname">
+  <img id="bigpfp" alt="Your picture">
+  <h2 id="pname"></h2>
+  <p id="pbio"></p>
+  <form id="bioform" hidden>
+    <label>Your bio <textarea id="biobox" rows="3" maxlength="200"></textarea></label>
+    <div class="row">
+      <button type="submit" class="btn">Save</button>
+      <button type="button" class="btn quiet" id="biocancel">Cancel</button>
+    </div>
+  </form>
+  <div class="row" style="justify-content:center">
+    <button type="button" class="btn" id="editbio">Edit bio</button>
+    <button type="button" class="btn quiet" id="upl">Upload picture</button>
+    <input id="file" type="file" accept="image/*" hidden>
+  </div>
+  <p style="margin:16px 0 6px;font-size:1rem">Or pick one:</p>
+  <div class="row" id="icons"></div>
+  <div class="row" style="justify-content:space-between">
+    <button type="button" class="btn quiet" id="logout">Log out</button>
+    <button type="button" class="btn quiet" id="profileclose">Close</button>
+  </div>
+</dialog>
+<button type="button" id="one" aria-label="Click 1x1x1x1 to hear him say something">
+  <span id="say" role="status" aria-live="polite"></span>
+  <img id="onepic" src="1x.png" alt="">
+</button>
+<script>
+ // To use a picture as a background, upload it and set data-bg to: url('mypic.png') center / cover fixed
+ document.querySelectorAll('.menu button').forEach(btn => btn.onclick = () => {
+   const { bg, deep, tile, main } = btn.dataset;
+   const root = document.documentElement.style;
+   document.body.classList.toggle('aero', 'aero' in btn.dataset);
+   document.body.classList.toggle('glitch', 'glitch' in btn.dataset);
+   window.oneHi && oneHi('glitch' in btn.dataset);
+   const picture = bg && bg.startsWith('url');
+   document.body.style.background = picture ? bg : '';
+   // Original has no data values, so every color goes back to the default
+   const colors = {'--ink':deep, '--blue':main, '--deep':deep, '--tile':tile, '--card':btn.dataset.card || (bg && '#fff'), '--on':btn.dataset.on || (bg && '#fff'), '--mark':tile,
+     '--bg':picture ? '' : bg, '--grid':tile && `color-mix(in srgb, ${tile} 60%, white)`};
+   for (const k in colors) colors[k] ? root.setProperty(k, colors[k]) : root.removeProperty(k);
+   btn.closest('details').open = false;
+ });
+
+ let audio;
+ function beep(freq, length) {
+   if (!audio || audio.state !== 'running') return;
+   const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+   o.frequency.value = freq;
+   g.gain.setValueAtTime(0.15, t);
+   g.gain.exponentialRampToValueAtTime(0.001, t + length);
+   o.connect(g).connect(audio.destination);
+   o.start(t);
+   o.stop(t + length);
+ }
+ document.querySelectorAll('.btn, .menu button').forEach(el => {
+   el.addEventListener('mouseenter', () => beep(500, 0.08));
+   el.addEventListener('click', async () => {
+     audio = audio || new AudioContext();
+     await audio.resume();
+     beep(880, 0.18);
+   });
+ });
+</script>
+<script>
+{
+ // 1x1x1x1 mascot: save your transparent full-body render next to this file as 1x.png
+ // (optional: a second render as 1x-2.png flashes in for a moment on each click)
+ const one = document.getElementById('one'), pic = document.getElementById('onepic'), say = document.getElementById('say');
+ const lines = [
+   "ew. you again?",
+   "1 × 1 × 1 × 1 = 1. even you can't mess that up. probably.",
+   "stop poking me. i have glitching to do.",
+   "your slope is mid.",
+   "you call that a click? my grandma clicks harder. i don't have a grandma.",
+   "did you do your homework? lol no. i can tell.",
+   "wow. you really scrolled all the way down here for this?",
+   "it's not me glitching, it's your math.",
+   "imagine needing a tutor. couldn't be me. i'm literally 1.",
+   "error 404: your excuse was not found.",
+   "negative times negative is positive. unlike your attitude.",
+   "you click like someone who thinks fractions are a personality.",
+   "book a session already. i'm tired of looking at you.",
+   "go away. ...ok no, come back. i'm bored.",
+   "can you not? i'm trying to be intimidating here."
+ ];
+ let last = -1, timer, wasOn = false, altOk = false;
+ pic.onerror = () => one.classList.add('nopic');
+ const alt = new Image();
+ alt.onload = () => altOk = true;
+ alt.src = '1x-2.png';
+ const talk = t => { say.textContent = t; clearTimeout(timer); timer = setTimeout(() => say.textContent = '', 4500); };
+ one.onclick = () => {
+   let i;
+   do { i = Math.floor(Math.random() * lines.length); } while (i === last);
+   last = i;
+   talk(lines[i]);
+   one.classList.remove('jump'); void one.offsetWidth; one.classList.add('jump');
+   if (altOk) { pic.src = '1x-2.png'; setTimeout(() => pic.src = '1x.png', 500); }
+ };
+ window.oneHi = on => { if (on && !wasOn) talk("oh great. it's you."); wasOn = on; };
+}
+</script>
+<script>
+{
+ const el = id => document.getElementById(id);
+ const skinButtons = [...document.querySelectorAll('.menu button')];
+ // Set to true to bring the Log in button back (the panels below stay in the page).
+ const LOGIN_ENABLED = false;
+ const ICONS = ['icon-slash.png', 'icon-eye.png', 'icon-infection.png', 'icon-entangle.png'];
+ const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+ const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { alert('Could not save. Browser storage may be full or blocked.'); return false; } };
+
+ // Accounts live in this browser's localStorage (nothing is sent to a server).
+ const key = name => 'ez2-user-' + name.toLowerCase();
+ let user = load('ez2-current', '');
+ const get = () => user ? load(key(user), null) : null;
+ const put = changes => save(key(user), { ...get(), ...changes });
+ if (user && !get()) user = '';
+
+ async function hash(salt, pw) {
+   try {
+     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pw));
+     return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+   } catch { // crypto.subtle needs https or a local file; fall back to a simple hash
+     let h = 0;
+     for (const c of salt + ':' + pw) h = (h * 31 + c.charCodeAt(0)) | 0;
+     return 'x' + h;
+   }
+ }
+ const randomHex = () => [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, '0')).join('');
+
+ const pic = d => d.pfp || d.icon;
+
+ function show() {
+   const d = get();
+   el('open-login').hidden = !LOGIN_ENABLED || !!d;
+   el('me').hidden = !LOGIN_ENABLED || !d;
+   if (d) el('pfp').src = pic(d);
+   skinButtons[d ? d.skin || 0 : load('ez-skin', 0)].onclick();
+ }
+
+ // ----- log in / sign up panel -----
+ const box = el('loginbox'), msg = el('msg');
+ el('open-login').onclick = () => { msg.textContent = ''; box.showModal(); el('nick').focus(); };
+ el('loginclose').onclick = () => box.close();
+ el('loginform').onsubmit = async e => {
+   e.preventDefault();
+   const mode = e.submitter ? e.submitter.value : 'login';
+   const name = el('nick').value.trim(), pw = el('pass').value;
+   if (!name) return msg.textContent = 'Type a nickname.';
+   if (pw.length < 4) return msg.textContent = 'Password needs at least 4 characters.';
+   const rec = load(key(name), null);
+   if (mode === 'signup') {
+     if (rec) return msg.textContent = 'That nickname is taken. Try logging in.';
+     const salt = randomHex(), old = load('ez-user-' + name, {}); // keeps pictures/skins from the old nickname-only login
+     const ok = save(key(name), { name, salt, hash: await hash(salt, pw), pfp: old.pfp || '', icon: ICONS[Math.floor(Math.random() * ICONS.length)], bio: '', skin: old.skin || 0 });
+     if (!ok) return;
+     user = name;
+   } else {
+     if (!rec || rec.hash !== await hash(rec.salt, pw)) return msg.textContent = 'Wrong nickname or password.';
+     user = rec.name;
+   }
+   save('ez2-current', user);
+   el('pass').value = ''; msg.textContent = '';
+   box.close();
+   show();
+ };
+
+ // ----- profile panel -----
+ const prof = el('profile');
+ function fill() {
+   const d = get();
+   if (!d) return;
+   el('bigpfp').src = pic(d);
+   el('pname').textContent = d.name;
+   el('pbio').textContent = d.bio || 'No bio yet.';
+   el('pbio').hidden = el('editbio').hidden = false;
+   el('bioform').hidden = true;
+   el('icons').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', !d.pfp && b.dataset.icon === d.icon));
+   el('pfp').src = pic(d);
+ }
+ ICONS.forEach(icon => {
+   const b = document.createElement('button');
+   b.type = 'button'; b.className = 'iconpick'; b.dataset.icon = icon; b.setAttribute('aria-label', 'Use this picture');
+   b.innerHTML = `<img src="${icon}" alt="">`;
+   b.onclick = () => { put({ icon, pfp: '' }); fill(); };
+   el('icons').append(b);
+ });
+ el('me').onclick = () => { fill(); prof.showModal(); };
+ el('profileclose').onclick = () => prof.close();
+ el('logout').onclick = () => { user = ''; save('ez2-current', ''); prof.close(); show(); };
+ el('editbio').onclick = () => {
+   el('biobox').value = get().bio || '';
+   el('pbio').hidden = el('editbio').hidden = true;
+   el('bioform').hidden = false;
+   el('biobox').focus();
+ };
+ el('biocancel').onclick = fill;
+ el('bioform').onsubmit = e => { e.preventDefault(); put({ bio: el('biobox').value.trim() }); fill(); };
+
+ // click outside a panel to close it
+ [box, prof].forEach(dlg => dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }));
+
+ // remember the skin on every page of the site (and per account when logged in)
+ skinButtons.forEach((b, i) => b.addEventListener('click', () => { save('ez-skin', i); if (user) put({ skin: i }); }));
+
+ // custom picture: shrink it so it fits in browser storage
+ el('upl').onclick = () => el('file').click();
+ el('file').onchange = () => {
+   const file = el('file').files[0];
+   if (!file) return;
+   const img = new Image();
+   img.onload = () => {
+     const c = document.createElement('canvas');
+     c.width = c.height = 128;
+     const side = Math.min(img.width, img.height);
+     c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 128, 128);
+     URL.revokeObjectURL(img.src);
+     put({ pfp: c.toDataURL('image/png') });
+     el('file').value = '';
+     fill();
+   };
+   img.src = URL.createObjectURL(file);
+ };
+ show();
+}
+</script>
+</body>
+</html>
